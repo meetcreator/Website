@@ -297,9 +297,8 @@ nav {
 }
 
 .brand-hq {
-    font-size: 0.58em;
-    font-weight: 600;
-    text-transform: lowercase;
+    font-size: 0.65em;
+    font-weight: 500;
     opacity: 0.85;
     vertical-align: baseline;
     letter-spacing: normal;

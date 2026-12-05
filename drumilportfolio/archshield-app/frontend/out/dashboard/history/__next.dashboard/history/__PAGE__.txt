@@ -1,5 +1,9 @@
 1:"$Sreact.fragment"
-2:I[97367,["/archshield/_next/static/chunks/ff1a16fafef87110.js","/archshield/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
-3:"$Sreact.suspense"
-0:{"buildId":"L6Cju259TtZ6sBjCtF8_e","rsc":["$","$1","c",{"children":[[["$","h1",null,{"children":"Analysis History"}],["$","div",null,{"className":"card","children":[["$","h3",null,{"children":"Recent reviews"}],["$","p",null,{"children":"Production network baseline, Kubernetes platform review, and cost optimization scan."}]]}]],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"loading":null,"isPartial":false}
-4:null
+2:I[47257,["/archshield/_next/static/chunks/ff1a16fafef87110.js","/archshield/_next/static/chunks/d2be314c3ece3fbe.js"],"ClientPageRoot"]
+3:I[23750,["/archshield/_next/static/chunks/7c92e96509cd355e.js","/archshield/_next/static/chunks/160f05a93dd62b04.js","/archshield/_next/static/chunks/28935c596dc17b5c.js","/archshield/_next/static/chunks/1f8c4def1aacd9b3.js"],"default"]
+6:I[97367,["/archshield/_next/static/chunks/ff1a16fafef87110.js","/archshield/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
+7:"$Sreact.suspense"
+0:{"buildId":"twQ5d-E-fRtV6LH5mpOCZ","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/archshield/_next/static/chunks/1f8c4def1aacd9b3.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+4:{}
+5:{}
+8:null

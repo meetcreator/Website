@@ -1,9 +1,9 @@
 /* ==========================================================================
-   AETHEL COPILOT — State-of-the-Art Architecture & Scoping Assistant
+   SWAAC GROUP COPILOT — State-of-the-Art Architecture & Scoping Assistant
    ========================================================================== */
 
 /* --- Floating Launcher Button --- */
-.aethel-chat-launcher {
+.swaac-chat-launcher {
     position: fixed;
     bottom: 24px;
     right: 24px;
@@ -103,7 +103,7 @@
 }
 
 /* --- Chatbot Modal Window --- */
-.aethel-chat-modal {
+.swaac-chat-modal {
     position: fixed;
     bottom: 96px;
     right: 24px;
@@ -125,7 +125,7 @@
     transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.aethel-chat-modal.open {
+.swaac-chat-modal.open {
     opacity: 1;
     visibility: visible;
     transform: translateY(0) scale(1);
@@ -579,7 +579,7 @@
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
-    .aethel-chat-launcher {
+    .swaac-chat-launcher {
         bottom: 16px;
         right: 16px;
     }
@@ -588,7 +588,7 @@
         display: none;
     }
 
-    .aethel-chat-modal {
+    .swaac-chat-modal {
         bottom: 0;
         right: 0;
         left: 0;

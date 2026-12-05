@@ -1,6 +1,6 @@
 /**
- * AETHEL COPILOT — Architecture & Project Scoping Assistant
- * Engineered for AETHEL hq (https://aethelhq.com)
+ * SWAAC GROUP COPILOT — Architecture & Project Scoping Assistant
+ * Engineered for SWAAC Group (https://aethelhq.com)
  */
 
 (function () {
@@ -9,8 +9,8 @@
     // --- Knowledge Base & Architectural Data ---
     const KB = {
         identity: {
-            name: "AETHEL Copilot",
-            agency: "AETHEL hq",
+            name: "SWAAC Group Copilot",
+            agency: "SWAAC Group",
             founder: "Drumil Patel",
             role: "Systems Architect & Full-Stack Engineer",
             email: "hello@aethelhq.com",
@@ -84,15 +84,15 @@
     // --- UI Templates ---
     function renderChatWidget() {
         const widget = document.createElement('div');
-        widget.id = 'aethel-copilot-root';
+        widget.id = 'swaac-copilot-root';
         widget.innerHTML = `
             <!-- Floating Launcher -->
-            <div class="aethel-chat-launcher">
+            <div class="swaac-chat-launcher">
                 <div class="chat-teaser-bubble" id="chat-teaser-trigger">
                     <span class="teaser-dot"></span>
                     <span>Architecture scope or questions? 👋</span>
                 </div>
-                <button class="chat-launcher-btn" id="chat-launcher-toggle" aria-label="Open AETHEL Copilot">
+                <button class="chat-launcher-btn" id="chat-launcher-toggle" aria-label="Open SWAAC Group Copilot">
                     <span class="launcher-pulse-ring"></span>
                     <i class="fas fa-terminal launcher-icon-chat"></i>
                     <i class="fas fa-times launcher-icon-close"></i>
@@ -100,7 +100,7 @@
             </div>
 
             <!-- Modal Window -->
-            <div class="aethel-chat-modal" id="aethel-chat-modal" role="dialog" aria-modal="true" aria-label="AETHEL Architecture Copilot">
+            <div class="swaac-chat-modal" id="swaac-chat-modal" role="dialog" aria-modal="true" aria-label="SWAAC Group Architecture Copilot">
                 <!-- Header -->
                 <div class="chat-modal-header">
                     <div class="chat-header-identity">
@@ -111,7 +111,7 @@
                             </svg>
                         </div>
                         <div class="chat-header-text">
-                            <h4>AETHEL <span class="chat-copilot-tag">AI Copilot</span></h4>
+                            <h4>SWAAC Group <span class="chat-copilot-tag">AI Copilot</span></h4>
                             <div class="chat-status-sub">
                                 <span class="status-dot"></span>
                                 <span>Architecture &amp; Scoping Engine</span>
@@ -161,7 +161,7 @@
                         </button>
                     </form>
                     <div class="chat-privacy-hint">
-                        Direct connection to <a href="mailto:hello@aethelhq.com">Drumil Patel</a> · AETHEL hq Systems
+                        Direct connection to <a href="mailto:hello@aethelhq.com">Drumil Patel</a> · SWAAC Group Systems
                     </div>
                 </div>
             </div>
@@ -172,13 +172,13 @@
     // --- Messaging & History ---
     function saveHistory() {
         try {
-            sessionStorage.setItem('aethel_copilot_msgs', JSON.stringify(state.messages));
+            sessionStorage.setItem('swaac_copilot_msgs', JSON.stringify(state.messages));
         } catch (e) {}
     }
 
     function loadHistory() {
         try {
-            const saved = sessionStorage.getItem('aethel_copilot_msgs');
+            const saved = sessionStorage.getItem('swaac_copilot_msgs');
             if (saved) {
                 state.messages = JSON.parse(saved);
                 state.messages.forEach(msg => appendMessageUI(msg.sender, msg.html, false));
@@ -281,7 +281,7 @@
         // 3. Procurement AI inquiries
         if (q.includes('procurement') || q.includes('contract') || q.includes('sourcing') || q.includes('vendor')) {
             addBotResponse(`
-                <p><strong>Procurement AI</strong> is an autonomous enterprise sourcing &amp; contract risk intelligence system built by AETHEL hq.</p>
+                <p><strong>Procurement AI</strong> is an autonomous enterprise sourcing &amp; contract risk intelligence system built by SWAAC Group.</p>
                 <ul>
                     <li><strong>Key Impact:</strong> Cuts standard procurement turnaround cycles by <strong>60%</strong>.</li>
                     <li><strong>Core Capabilities:</strong> Automated vendor RFP matching, LLM contract compliance risk audit, human-in-the-loop approvals, and real-time spend analytics.</li>
@@ -332,7 +332,7 @@
         // 6. Technology Stack & Process
         if (q.includes('stack') || q.includes('tech') || q.includes('languages') || q.includes('python') || q.includes('react') || q.includes('process') || q.includes('sprint') || q.includes('agile')) {
             addBotResponse(`
-                <p><strong>AETHEL hq Technical Architecture &amp; Delivery Model:</strong></p>
+                <p><strong>SWAAC Group Technical Architecture &amp; Delivery Model:</strong></p>
                 <ul>
                     <li><strong>Backend &amp; Compute:</strong> Python, FastAPI, Node.js, Docker, Celery asynchronous workers.</li>
                     <li><strong>Frontend &amp; UX:</strong> React, Next.js 16, TypeScript, modern CSS design systems.</li>
@@ -341,7 +341,7 @@
                     <li><strong>Code Ownership:</strong> 100% intellectual property transfer upon completion. No vendor lock-in.</li>
                 </ul>
                 <div class="chat-card-actions">
-                    <button class="chat-action-btn primary" onclick="window.AethelChat.scopeProject()">Scope My Architecture ➔</button>
+                    <button class="chat-action-btn primary" onclick="window.SwaacChat.scopeProject()">Scope My Architecture ➔</button>
                 </div>
             `);
             return;
@@ -350,7 +350,7 @@
         // 7. Founder & Drumil Patel
         if (q.includes('drumil') || q.includes('patel') || q.includes('founder') || q.includes('team') || q.includes('who are you') || q.includes('who is')) {
             addBotResponse(`
-                <p>AETHEL hq is spearheaded by <strong>Drumil Patel</strong>, a systems architect and full-stack engineer.</p>
+                <p>SWAAC Group is spearheaded by <strong>Drumil Patel</strong>, a systems architect and full-stack engineer.</p>
                 <p>He specializes in designing and building end-to-end software where engineering decisions directly produce measurable revenue outcomes (ROI).</p>
                 <div class="chat-card-actions">
                     <a href="https://github.com/meetcreator" target="_blank" rel="noopener noreferrer" class="chat-action-btn secondary">
@@ -386,7 +386,7 @@
                         </div>
                     </div>
                     <div class="chat-card-actions">
-                        <a href="mailto:hello@aethelhq.com?subject=Technical%20Architecture%20Inquiry%20-%20AETHEL%20hq" class="chat-action-btn primary">
+                        <a href="mailto:hello@aethelhq.com?subject=Technical%20Architecture%20Inquiry%20-%20SWAAC%20Group" class="chat-action-btn primary">
                             Send Email to Drumil ➔
                         </a>
                     </div>
@@ -406,7 +406,7 @@
                     <li>Autonomous background agents with guardrailed execution</li>
                 </ul>
                 <div class="chat-card-actions">
-                    <button class="chat-action-btn primary" onclick="window.AethelChat.scopeProject('AI Integration')">Scope AI Project ➔</button>
+                    <button class="chat-action-btn primary" onclick="window.SwaacChat.scopeProject('AI Integration')">Scope AI Project ➔</button>
                 </div>
             `);
             return;
@@ -417,8 +417,8 @@
             <p>I can help you analyze technical architecture, review past case studies, or estimate a production scope for your team.</p>
             <p>What would you like to explore?</p>
             <div class="chat-card-actions">
-                <button class="chat-action-btn primary" onclick="window.AethelChat.scopeProject()">🏗️ Scope My Project</button>
-                <button class="chat-action-btn secondary" onclick="window.AethelChat.sendQuery('What is your tech stack and delivery sprint process?')">⚡ Tech Stack &amp; Sprints</button>
+                <button class="chat-action-btn primary" onclick="window.SwaacChat.scopeProject()">🏗️ Scope My Project</button>
+                <button class="chat-action-btn secondary" onclick="window.SwaacChat.sendQuery('What is your tech stack and delivery sprint process?')">⚡ Tech Stack &amp; Sprints</button>
                 <a href="mailto:hello@aethelhq.com" class="chat-action-btn secondary">✉️ Email Founder</a>
             </div>
         `);
@@ -434,9 +434,9 @@
                 <p>Great! Let's scope your <strong>${preselectedType}</strong> solution.</p>
                 <p>What is your expected scale or user volume?</p>
                 <div class="chat-card-actions">
-                    <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Internal Team &lt; 50 Users')">Internal Team (&lt; 50 users)</button>
-                    <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Growing SaaS 1k-10k Users')">Growing SaaS (1k–10k users)</button>
-                    <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Enterprise 10k+ Concurrency')">High Scale (10k+ concurrency)</button>
+                    <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Internal Team &lt; 50 Users')">Internal Team (&lt; 50 users)</button>
+                    <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Growing SaaS 1k-10k Users')">Growing SaaS (1k–10k users)</button>
+                    <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Enterprise 10k+ Concurrency')">High Scale (10k+ concurrency)</button>
                 </div>
             `);
             return;
@@ -444,13 +444,13 @@
 
         state.scopingMode = 'asking_type';
         addBotResponse(`
-            <p><strong>AETHEL Architecture Scoping Engine:</strong></p>
+            <p><strong>SWAAC Group Architecture Scoping Engine:</strong></p>
             <p>Select what type of system you are planning to build:</p>
             <div class="chat-card-actions">
-                <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Full-Stack SaaS Application')">🌐 Full-Stack SaaS</button>
-                <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Process Automation Pipeline')">⚡ Process Automation</button>
-                <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Private AI & RAG Engine')">🧠 Private AI / LLM Engine</button>
-                <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Cloud Infrastructure & Security Audit')">🔒 Cloud Infra / Security</button>
+                <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Full-Stack SaaS Application')">🌐 Full-Stack SaaS</button>
+                <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Process Automation Pipeline')">⚡ Process Automation</button>
+                <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Private AI & RAG Engine')">🧠 Private AI / LLM Engine</button>
+                <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Cloud Infrastructure & Security Audit')">🔒 Cloud Infra / Security</button>
             </div>
         `);
     }
@@ -463,9 +463,9 @@
                 <p>Noted: <strong>${state.scopingData.type}</strong>.</p>
                 <p>What is the primary timeline or launch target for this build?</p>
                 <div class="chat-card-actions">
-                    <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Fast Sprint: 2-4 Weeks MVP')">⚡ 2–4 Weeks (Fast MVP)</button>
-                    <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Comprehensive: 6-8 Weeks')">⏱️ 6–8 Weeks (Production Build)</button>
-                    <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Ongoing Architecture Advisory')">🔄 Ongoing Partnership</button>
+                    <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Fast Sprint: 2-4 Weeks MVP')">⚡ 2–4 Weeks (Fast MVP)</button>
+                    <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Comprehensive: 6-8 Weeks')">⏱️ 6–8 Weeks (Production Build)</button>
+                    <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Ongoing Architecture Advisory')">🔄 Ongoing Partnership</button>
                 </div>
             `);
             return;
@@ -478,8 +478,8 @@
                 <p>Understood. Target cadence: <strong>${state.scopingData.scaleOrTimeline}</strong>.</p>
                 <p>Do you already have existing infrastructure or APIs to integrate with, or are we building greenfield from scratch?</p>
                 <div class="chat-card-actions">
-                    <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Greenfield from scratch')">🌱 Greenfield (From scratch)</button>
-                    <button class="chat-action-btn secondary" onclick="window.AethelChat.answerScoping('Integrating with existing CRM/APIs/Database')">🔗 Integrating with existing APIs</button>
+                    <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Greenfield from scratch')">🌱 Greenfield (From scratch)</button>
+                    <button class="chat-action-btn secondary" onclick="window.SwaacChat.answerScoping('Integrating with existing CRM/APIs/Database')">🔗 Integrating with existing APIs</button>
                 </div>
             `);
             return;
@@ -515,7 +515,7 @@
 
         const mailtoSubject = encodeURIComponent(`Architecture Scope Request: ${type}`);
         const mailtoBody = encodeURIComponent(
-            `Hi Drumil,\n\nI generated an architectural scope using AETHEL Copilot:\n\n` +
+            `Hi Drumil,\n\nI generated an architectural scope using SWAAC Group Copilot:\n\n` +
             `- Project Type: ${type}\n` +
             `- Target Timeline: ${cadence}\n` +
             `- Infrastructure Context: ${infra}\n` +
@@ -549,7 +549,7 @@
                     <a href="mailto:hello@aethelhq.com?subject=${mailtoSubject}&body=${mailtoBody}" class="chat-action-btn primary">
                         <i class="far fa-paper-plane"></i> Send Brief to Drumil for Quote ➔
                     </a>
-                    <button class="chat-action-btn secondary" onclick="window.AethelChat.scopeProject()">Restart Scope</button>
+                    <button class="chat-action-btn secondary" onclick="window.SwaacChat.scopeProject()">Restart Scope</button>
                 </div>
             </div>
             <p style="margin-top: 10px; font-size: 0.78rem; color: rgba(255,255,255,0.6);">
@@ -560,13 +560,13 @@
 
     // --- Init & Event Listeners ---
     function init() {
-        if (document.getElementById('aethel-copilot-root')) return;
+        if (document.getElementById('swaac-copilot-root')) return;
 
         renderChatWidget();
 
         const launcherBtn = document.getElementById('chat-launcher-toggle');
         const teaserBubble = document.getElementById('chat-teaser-trigger');
-        const modal = document.getElementById('aethel-chat-modal');
+        const modal = document.getElementById('swaac-chat-modal');
         const closeBtn = document.getElementById('chat-close-btn');
         const clearBtn = document.getElementById('chat-clear-btn');
         const inputForm = document.getElementById('chat-input-form');
@@ -584,7 +584,7 @@
                 // If first time open and empty, send welcome
                 if (state.messages.length === 0) {
                     addBotResponse(`
-                        <p>Welcome to <strong>AETHEL hq</strong>. I'm your technical copilot.</p>
+                        <p>Welcome to <strong>SWAAC Group</strong>. I'm your technical copilot.</p>
                         <p>I can help you scope your project, estimate timelines &amp; architectures, or answer questions about our past enterprise work (Archshield, Procurement AI, INO).</p>
                         <p>How can I assist your engineering roadmap today?</p>
                     `, 200);
@@ -603,7 +603,7 @@
             state.messages = [];
             state.scopingMode = null;
             state.scopingData = {};
-            try { sessionStorage.removeItem('aethel_copilot_msgs'); } catch (e) {}
+            try { sessionStorage.removeItem('swaac_copilot_msgs'); } catch (e) {}
             const container = document.getElementById('chat-messages-container');
             if (container) container.innerHTML = '';
             addBotResponse(`Conversation reset. How can I help you scope your next build?`, 150);
@@ -640,7 +640,7 @@
         loadHistory();
 
         // Expose helper API globally for inline action buttons
-        window.AethelChat = {
+        window.SwaacChat = {
             toggle: toggleChat,
             scopeProject: (type) => {
                 toggleChat(true);

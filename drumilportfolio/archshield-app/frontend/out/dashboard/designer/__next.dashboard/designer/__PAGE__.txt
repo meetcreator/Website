@@ -1,5 +1,10 @@
 1:"$Sreact.fragment"
-2:I[97367,["/archshield/_next/static/chunks/ff1a16fafef87110.js","/archshield/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
-3:"$Sreact.suspense"
-0:{"buildId":"L6Cju259TtZ6sBjCtF8_e","rsc":["$","$1","c",{"children":[[["$","h1",null,{"children":"Architecture Designer"}],["$","p",null,{"children":"Sketch cloud services, data flows, and trust boundaries before sending the design to analysis."}],["$","div",null,{"className":"grid","children":[["$","div",null,{"className":"card","children":"VPC"}],["$","div",null,{"className":"card","children":"Load Balancer"}],["$","div",null,{"className":"card","children":"Database"}]]}]],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"loading":null,"isPartial":false}
-4:null
+2:I[47257,["/archshield/_next/static/chunks/ff1a16fafef87110.js","/archshield/_next/static/chunks/d2be314c3ece3fbe.js"],"ClientPageRoot"]
+3:I[93342,["/archshield/_next/static/chunks/7c92e96509cd355e.js","/archshield/_next/static/chunks/160f05a93dd62b04.js","/archshield/_next/static/chunks/28935c596dc17b5c.js","/archshield/_next/static/chunks/0aa3007c00f3bedb.js","/archshield/_next/static/chunks/25ab2cd0a1ed5452.js"],"default"]
+6:I[97367,["/archshield/_next/static/chunks/ff1a16fafef87110.js","/archshield/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
+7:"$Sreact.suspense"
+:HL["/archshield/_next/static/chunks/8a5bd6fe3abc8091.css","style"]
+0:{"buildId":"twQ5d-E-fRtV6LH5mpOCZ","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","link","0",{"rel":"stylesheet","href":"/archshield/_next/static/chunks/8a5bd6fe3abc8091.css","precedence":"next"}],["$","script","script-0",{"src":"/archshield/_next/static/chunks/0aa3007c00f3bedb.js","async":true}],["$","script","script-1",{"src":"/archshield/_next/static/chunks/25ab2cd0a1ed5452.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+4:{}
+5:{}
+8:null

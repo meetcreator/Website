@@ -85,3 +85,19 @@ class DesignAnalysisCreate(BaseModel):
     project_id: Optional[int] = None
     nodes: List[Dict[str, Any]]
     edges: List[Dict[str, Any]]
+
+class ScanRawRequest(BaseModel):
+    project_id: Optional[int] = None
+    content: str
+    filename: Optional[str] = "main.tf"
+    cloud_provider: Optional[str] = "aws"
+
+class SynthesizeRequest(BaseModel):
+    nodes: List[Dict[str, Any]]
+    edges: List[Dict[str, Any]]
+
+class SynthesizeResponse(BaseModel):
+    terraform_code: str
+    node_count: int
+    edge_count: int
+

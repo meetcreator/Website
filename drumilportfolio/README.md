@@ -1,4 +1,4 @@
-# AethelHQ Website — Monorepo
+# SWAAC Group Website — Monorepo
 
 Deployed on Vercel at **[aethelhq.com](https://aethelhq.com)**. The Vercel project root is set to `/drumilportfolio`.
 
