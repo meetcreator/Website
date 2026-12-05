@@ -2,6 +2,7 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
+        { "source": "/portfolio",              "destination": "/",                             "statusCode": 301 },
         { "source": "/Business/:path*",       "destination": "/business/:path*",              "statusCode": 301 },
         { "source": "/Archshield/:path*",      "destination": "/archshield/:path*",            "statusCode": 301 },
         { "source": "/procurement_ai/:path*",  "destination": "/procurement/:path*",           "statusCode": 301 },
@@ -10,7 +11,7 @@
         { "source": "/operations",             "destination": "/procurement/operations",       "statusCode": 301 }
     ],
     "rewrites": [
-        { "source": "/portfolio",              "destination": "/portfolio.html" },
+        { "source": "/",                       "destination": "/portfolio.html" },
         { "source": "/procurement",            "destination": "/procurement/index.html" },
 
         { "source": "/archshield",             "destination": "/archshield-app/frontend/out" },
@@ -25,7 +26,6 @@
         { "source": "/olympiad/:path*",       "destination": "/olympiad/out/:path*" },
 
         { "source": "/_next/static/:path*",   "destination": "/archshield-app/frontend/out/_next/static/:path*" },
-        { "source": "/favicon.ico",           "destination": "/archshield-app/frontend/out/favicon.ico" },
         { "source": "/dashboard",             "destination": "/archshield-app/frontend/out/dashboard" },
         { "source": "/dashboard/:path*",      "destination": "/archshield-app/frontend/out/dashboard/:path*" },
         { "source": "/login",                 "destination": "/archshield-app/frontend/out/login" },

@@ -248,7 +248,7 @@ const server = http.createServer((req, res) => {
         } else if (referer.includes('/import-export') && !lowerUrl.startsWith('/import-export')) {
             filePath = path.join(__dirname, 'demo-websites/import-export', url);
         } else {
-            filePath = path.join(__dirname, url === '/' ? 'index.html' : url);
+            filePath = path.join(__dirname, (url === '/' || lowerUrl === '/portfolio') ? 'portfolio.html' : url);
         }
         
         // Handle clean URLs for general root pages (e.g. /portfolio -> /portfolio.html)

@@ -45,7 +45,7 @@
                 summary: "Enterprise IaC security analyzer that parses Terraform files to uncover security vulnerabilities, estimate cloud costs, and enforce compliance before deployment.",
                 metrics: "65% deploy error reduction & pre-commit cost forecasting.",
                 url: "/archshield",
-                infoUrl: "archshield-info.html"
+                infoUrl: "/archshield-info"
             },
             business: {
                 name: "BusinessAnalyticsPro",
@@ -53,7 +53,7 @@
                 summary: "Executive analytics dashboard with automated data profiling, automated data cleaning pipelines, and interactive financial charts for non-technical stakeholders.",
                 metrics: "Sub-second data profiling with pandas & FastAPI.",
                 url: "/business",
-                infoUrl: "business-analytics-info.html"
+                infoUrl: "/business-analytics-info"
             },
             procurement: {
                 name: "Procurement AI",
@@ -61,7 +61,7 @@
                 summary: "Autonomous procurement platform with supplier sourcing, LLM contract risk analysis, human-in-the-loop approvals, and real-time spend analytics.",
                 metrics: "Cuts standard procurement cycle times by 60%.",
                 url: "/procurement",
-                infoUrl: "procurement-info.html"
+                infoUrl: "/procurement-info"
             },
             olympiad: {
                 name: "Indian National Olympiad",
@@ -289,7 +289,7 @@
                 </ul>
                 <div class="chat-card-actions">
                     <a href="/procurement" target="_blank" class="chat-action-btn primary">Open Live Prototype ↗</a>
-                    <a href="procurement-info.html" class="chat-action-btn secondary">Architecture Details</a>
+                    <a href="/procurement-info" class="chat-action-btn secondary">Architecture Details</a>
                 </div>
             `);
             return;
@@ -306,7 +306,7 @@
                 </ul>
                 <div class="chat-card-actions">
                     <a href="/archshield" target="_blank" class="chat-action-btn primary">Launch Archshield Demo ↗</a>
-                    <a href="archshield-info.html" class="chat-action-btn secondary">Case Study</a>
+                    <a href="/archshield-info" class="chat-action-btn secondary">Case Study</a>
                 </div>
             `);
             return;
@@ -323,7 +323,7 @@
                 </ul>
                 <div class="chat-card-actions">
                     <a href="/business" target="_blank" class="chat-action-btn primary">Explore Live Dashboard ↗</a>
-                    <a href="business-analytics-info.html" class="chat-action-btn secondary">Technical Specs</a>
+                    <a href="/business-analytics-info" class="chat-action-btn secondary">Technical Specs</a>
                 </div>
             `);
             return;

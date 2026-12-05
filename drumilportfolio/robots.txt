@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /archshield/backend/
+Disallow: /archshield-app/backend/
 Disallow: /business/backend/
-Disallow: /*.json$
 Disallow: /node_modules/
 
 Sitemap: https://aethelhq.com/sitemap.xml
