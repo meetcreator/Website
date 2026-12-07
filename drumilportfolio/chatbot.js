@@ -105,10 +105,7 @@
                 <div class="chat-modal-header">
                     <div class="chat-header-identity">
                         <div class="chat-avatar-mark">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                                <rect width="24" height="24" rx="6" fill="#141312"/>
-                                <path d="M6.5 17.5L12 6.5L17.5 17.5M8.5 13.5H15.5" stroke="#c17d3c" stroke-width="2.2" stroke-linecap="round"/>
-                            </svg>
+                            <img src="apple-touch-icon.png" alt="SWAAC Group" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
                         </div>
                         <div class="chat-header-text">
                             <h4>SWAAC Group <span class="chat-copilot-tag">AI Copilot</span></h4>
@@ -198,9 +195,7 @@
         if (sender === 'bot') {
             msgDiv.innerHTML = `
                 <div class="msg-avatar">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                        <path d="M6.5 17.5L12 6.5L17.5 17.5M8.5 13.5H15.5" stroke="#c17d3c" stroke-width="2.6" stroke-linecap="round"/>
-                    </svg>
+                    <img src="apple-touch-icon.png" alt="SWAAC" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
                 </div>
                 <div class="msg-bubble">${htmlContent}</div>
             `;
@@ -226,9 +221,7 @@
         typingDiv.className = 'chat-msg bot';
         typingDiv.innerHTML = `
             <div class="msg-avatar">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                    <path d="M6.5 17.5L12 6.5L17.5 17.5M8.5 13.5H15.5" stroke="#c17d3c" stroke-width="2.6" stroke-linecap="round"/>
-                </svg>
+                <img src="apple-touch-icon.png" alt="SWAAC" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
             </div>
             <div class="chat-typing-indicator">
                 <span class="typing-dot"></span>

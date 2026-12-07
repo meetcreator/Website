@@ -96,6 +96,11 @@ const server = http.createServer((req, res) => {
     const lowerUrl = req.url.split('?')[0].toLowerCase();
 
     // 1. Redirection & Rewrites matching Vercel configurations
+    if (lowerUrl === '/portfolio' || lowerUrl === '/portfolio/' || lowerUrl === '/portfolio.html') {
+        res.writeHead(301, { 'Location': '/' });
+        res.end();
+        return;
+    }
     if (lowerUrl === '/operations' || lowerUrl.startsWith('/operations/')) {
         const subPath = lowerUrl === '/operations' ? '' : req.url.substring(11);
         res.writeHead(301, { 'Location': '/procurement/operations' + subPath });
@@ -126,7 +131,7 @@ const server = http.createServer((req, res) => {
     let filePath;
     const url = req.url.split('?')[0]; // Ignore query strings
 
-    if (lowerUrl.startsWith('/archshield')) {
+    if (lowerUrl === '/archshield' || lowerUrl.startsWith('/archshield/')) {
         const subPath = url.substring(11); // '/archshield'.length
         const baseDir = path.join(__dirname, 'archshield-app/frontend/out');
         filePath = path.join(baseDir, subPath === '' || subPath === '/' ? 'index.html' : subPath);
@@ -144,7 +149,7 @@ const server = http.createServer((req, res) => {
                 }
             }
         }
-    } else if (lowerUrl.startsWith('/business')) {
+    } else if (lowerUrl === '/business' || lowerUrl.startsWith('/business/')) {
         const subPath = url.substring(9); // '/business'.length
         const baseDir = path.join(__dirname, 'business/out');
         filePath = path.join(baseDir, subPath === '' || subPath === '/' ? 'index.html' : subPath);
@@ -162,7 +167,7 @@ const server = http.createServer((req, res) => {
                 }
             }
         }
-    } else if (lowerUrl.startsWith('/olympiad')) {
+    } else if (lowerUrl === '/olympiad' || lowerUrl.startsWith('/olympiad/')) {
         const subPath = url.substring(9); // '/olympiad'.length
         const baseDir = path.join(__dirname, 'olympiad/out');
         filePath = path.join(baseDir, subPath === '' || subPath === '/' ? 'index.html' : subPath);
@@ -212,7 +217,6 @@ const server = http.createServer((req, res) => {
         lowerUrl === '/login' || lowerUrl.startsWith('/login/') || 
         lowerUrl === '/signup' || lowerUrl.startsWith('/signup/') || 
         lowerUrl.startsWith('/_not-found') || 
-        lowerUrl === '/favicon.ico' || 
         (lowerUrl.startsWith('/_next/') && !req.headers.referer?.includes('/business') && !req.headers.referer?.includes('/olympiad'))
     ) {
         const baseDir = path.join(__dirname, 'archshield-app/frontend/out');
@@ -233,27 +237,35 @@ const server = http.createServer((req, res) => {
         }
     } else {
         const referer = req.headers.referer || '';
-        if (referer.includes('/archshield') && !lowerUrl.startsWith('/archshield')) {
+        let refPath = '';
+        try { refPath = referer ? new URL(referer).pathname.toLowerCase() : ''; } catch (e) {}
+        const fromSubApp = (prefix) => refPath === prefix || refPath.startsWith(prefix + '/');
+
+        if (fromSubApp('/archshield') && !(lowerUrl === '/archshield' || lowerUrl.startsWith('/archshield/'))) {
             filePath = path.join(__dirname, 'archshield-app/frontend/out', url);
-        } else if (referer.includes('/business') && !lowerUrl.startsWith('/business')) {
+        } else if (fromSubApp('/business') && !(lowerUrl === '/business' || lowerUrl.startsWith('/business/'))) {
             filePath = path.join(__dirname, 'business/out', url);
-        } else if (referer.includes('/olympiad') && !lowerUrl.startsWith('/olympiad')) {
+        } else if (fromSubApp('/olympiad') && !(lowerUrl === '/olympiad' || lowerUrl.startsWith('/olympiad/'))) {
             filePath = path.join(__dirname, 'olympiad/out', url);
-        } else if (referer.includes('/procurement') && !lowerUrl.startsWith('/procurement')) {
+        } else if (fromSubApp('/procurement') && !(lowerUrl === '/procurement' || lowerUrl.startsWith('/procurement/'))) {
             filePath = path.join(__dirname, 'procurement', url);
-        } else if (referer.includes('/ca-webcodex') && !lowerUrl.startsWith('/ca-webcodex')) {
+        } else if (fromSubApp('/ca-webcodex') && !lowerUrl.startsWith('/ca-webcodex')) {
             filePath = path.join(__dirname, 'demo-websites/ca-webcodex', url);
-        } else if (referer.includes('/ca-website') && !lowerUrl.startsWith('/ca-website')) {
+        } else if (fromSubApp('/ca-website') && !lowerUrl.startsWith('/ca-website')) {
             filePath = path.join(__dirname, 'demo-websites/ca-website', url);
-        } else if (referer.includes('/import-export') && !lowerUrl.startsWith('/import-export')) {
+        } else if (fromSubApp('/import-export') && !lowerUrl.startsWith('/import-export')) {
             filePath = path.join(__dirname, 'demo-websites/import-export', url);
         } else {
-            filePath = path.join(__dirname, (url === '/' || lowerUrl === '/portfolio') ? 'portfolio.html' : url);
+            filePath = path.join(__dirname, (url === '/' || lowerUrl === '/portfolio') ? 'index.html' : url);
         }
         
-        // Handle clean URLs for general root pages (e.g. /portfolio -> /portfolio.html)
+        // Handle clean URLs and directory index files for general root pages
         if (!path.extname(filePath)) {
-            if (!fs.existsSync(filePath) && fs.existsSync(filePath + '.html')) {
+            let isDir = false;
+            try { isDir = fs.statSync(filePath).isDirectory(); } catch (e) { }
+            if (isDir && fs.existsSync(path.join(filePath, 'index.html'))) {
+                filePath = path.join(filePath, 'index.html');
+            } else if (!fs.existsSync(filePath) && fs.existsSync(filePath + '.html')) {
                 filePath += '.html';
             }
         }
@@ -288,7 +300,7 @@ const server = http.createServer((req, res) => {
             }
         } else {
             res.writeHead(200, { 'Content-Type': contentType });
-            res.end(content, 'utf-8');
+            res.end(content);
         }
     });
 });
@@ -303,15 +315,19 @@ function launchProject(config, res) {
 
         runningProcesses[config.name] = {};
 
-        // Start Backend (Only if configured)
+        // Start Backend (Only if configured and executable exists)
         if (config.backendCommand) {
-            const backend = spawn(config.backendCommand, config.backendArgs, {
-                cwd: path.join(__dirname, config.backendPath),
-                shell: true
-            });
-            backend.stdout.on('data', (d) => process.stdout.write(`[BE]: ${d}`));
-            backend.stderr.on('data', (d) => process.stderr.write(`[BE-ERR]: ${d}`));
-            runningProcesses[config.name].backend = backend;
+            const isAbsoluteExe = path.isAbsolute(config.backendCommand);
+            if (!isAbsoluteExe || fs.existsSync(config.backendCommand)) {
+                const backend = spawn(config.backendCommand, config.backendArgs, {
+                    cwd: path.join(__dirname, config.backendPath),
+                    shell: true
+                });
+                backend.on('error', (err) => console.error(`[BE-FAIL] ${err.message}`));
+                backend.stdout.on('data', (d) => process.stdout.write(`[BE]: ${d}`));
+                backend.stderr.on('data', (d) => process.stderr.write(`[BE-ERR]: ${d}`));
+                runningProcesses[config.name].backend = backend;
+            }
         }
 
         // Start Frontend (Only if configured)
