@@ -239,14 +239,14 @@
                 <ul>
                     <li><a class="nav-link active" href="#hero">Home</a></li>
                     <li class="dropdown">
-                        <a href="#services"><span>Services</span> <i class="fas fa-chevron-down"></i></a>
+                        <a href="#services" class="dropdown-toggle-link"><span>Services</span> <i class="fas fa-chevron-down"></i></a>
                         <ul>
-                            <li><a href="#services"><i class="fas fa-network-wired"></i> Process Automation</a></li>
-                            <li><a href="#services"><i class="fas fa-layer-group"></i> SaaS &amp; Web Platforms</a></li>
-                            <li><a href="#services"><i class="fas fa-microchip"></i> AI &amp; LLM Systems</a></li>
-                            <li><a href="#services"><i class="fas fa-shield-alt"></i> Cloud &amp; IaC Security</a></li>
-                            <li><a href="#services"><i class="fas fa-chart-line"></i> Data Intelligence &amp; BI</a></li>
-                            <li><a href="#services"><i class="fas fa-pen-ruler"></i> Product Design (UI/UX)</a></li>
+                            <li><a href="#services" onclick="openServiceModal('automation'); return false;"><i class="fas fa-network-wired"></i> Process Automation</a></li>
+                            <li><a href="#services" onclick="openServiceModal('saas'); return false;"><i class="fas fa-layer-group"></i> SaaS &amp; Web Platforms</a></li>
+                            <li><a href="#services" onclick="openServiceModal('ai'); return false;"><i class="fas fa-microchip"></i> AI &amp; LLM Systems</a></li>
+                            <li><a href="#services" onclick="openServiceModal('security'); return false;"><i class="fas fa-shield-alt"></i> Cloud &amp; IaC Security</a></li>
+                            <li><a href="#services" onclick="openServiceModal('data'); return false;"><i class="fas fa-chart-line"></i> Data Intelligence &amp; BI</a></li>
+                            <li><a href="#services" onclick="openServiceModal('design'); return false;"><i class="fas fa-pen-ruler"></i> Product Design (UI/UX)</a></li>
                             <li><a href="/archshield"><i class="fas fa-terminal"></i> Archshield Live</a></li>
                             <li><a href="/procurement"><i class="fas fa-robot"></i> Procurement AI Live</a></li>
                         </ul>
@@ -287,10 +287,10 @@
                 </button>
             </div>
             <div class="services-panel-grid">
-                <a href="#services" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-network-wired"></i></span><span class="service-name">Process Automation</span></a>
-                <a href="#services" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-layer-group"></i></span><span class="service-name">SaaS Platforms</span></a>
-                <a href="#services" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-microchip"></i></span><span class="service-name">AI &amp; LLM Systems</span></a>
-                <a href="#services" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-shield-alt"></i></span><span class="service-name">Cloud &amp; IaC Security</span></a>
+                <a href="#services" onclick="openServiceModal('automation'); return false;" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-network-wired"></i></span><span class="service-name">Process Automation</span></a>
+                <a href="#services" onclick="openServiceModal('saas'); return false;" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-layer-group"></i></span><span class="service-name">SaaS Platforms</span></a>
+                <a href="#services" onclick="openServiceModal('ai'); return false;" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-microchip"></i></span><span class="service-name">AI &amp; LLM Systems</span></a>
+                <a href="#services" onclick="openServiceModal('security'); return false;" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-shield-alt"></i></span><span class="service-name">Cloud &amp; IaC Security</span></a>
                 <a href="/archshield" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-terminal"></i></span><span class="service-name">Archshield App</span></a>
                 <a href="/business" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-chart-line"></i></span><span class="service-name">BusinessAnalyticsPro</span></a>
                 <a href="/procurement" class="service-panel-card"><span class="service-icon-box"><i class="fas fa-robot"></i></span><span class="service-name">Procurement AI</span></a>
@@ -363,64 +363,64 @@
                 </header>
 
                 <div class="services-grid">
-                    <div class="service-box" data-service-card>
+                    <div class="service-box" data-service-card data-service-key="automation">
                         <div class="service-head">
                             <div class="icon"><i class="fas fa-network-wired"></i></div>
                             <h3>Process Automation</h3>
                             <span class="mobile-toggle-btn" aria-hidden="true">+</span>
                         </div>
                         <p>Replace repetitive manual workflows with fault-tolerant autonomous pipelines connecting your CRM, ERP, billing, and internal operations with real-time sync.</p>
-                        <a href="#contact" class="read-more"><span>Read More</span> <i class="fas fa-arrow-right"></i></a>
+                        <button type="button" class="read-more" onclick="openServiceModal('automation')"><span>Read More</span> <i class="fas fa-arrow-right"></i></button>
                     </div>
 
-                    <div class="service-box" data-service-card>
+                    <div class="service-box" data-service-card data-service-key="saas">
                         <div class="service-head">
                             <div class="icon"><i class="fas fa-layer-group"></i></div>
                             <h3>SaaS &amp; Web Platforms</h3>
                             <span class="mobile-toggle-btn" aria-hidden="true">+</span>
                         </div>
                         <p>Fast, responsive web applications built on React, Next.js, and Python FastAPI with multi-tenant isolation, crisp UX, and 100% code ownership.</p>
-                        <a href="#contact" class="read-more"><span>Read More</span> <i class="fas fa-arrow-right"></i></a>
+                        <button type="button" class="read-more" onclick="openServiceModal('saas')"><span>Read More</span> <i class="fas fa-arrow-right"></i></button>
                     </div>
 
-                    <div class="service-box" data-service-card>
+                    <div class="service-box" data-service-card data-service-key="ai">
                         <div class="service-head">
                             <div class="icon"><i class="fas fa-microchip"></i></div>
                             <h3>AI-Powered Software</h3>
                             <span class="mobile-toggle-btn" aria-hidden="true">+</span>
                         </div>
                         <p>Private LLM workflows, RAG knowledge engines, contract risk scanners, and guardrailed agent automation engineered for verifiable operational leverage.</p>
-                        <a href="#contact" class="read-more"><span>Read More</span> <i class="fas fa-arrow-right"></i></a>
+                        <button type="button" class="read-more" onclick="openServiceModal('ai')"><span>Read More</span> <i class="fas fa-arrow-right"></i></button>
                     </div>
 
-                    <div class="service-box" data-service-card>
+                    <div class="service-box" data-service-card data-service-key="security">
                         <div class="service-head">
                             <div class="icon"><i class="fas fa-shield-alt"></i></div>
                             <h3>Cloud &amp; IaC Security</h3>
                             <span class="mobile-toggle-btn" aria-hidden="true">+</span>
                         </div>
                         <p>Zero-trust Terraform architectures, static vulnerability scanning, automated CI/CD pipelines, and cost-optimized deployments across AWS and cloud providers.</p>
-                        <a href="#contact" class="read-more"><span>Read More</span> <i class="fas fa-arrow-right"></i></a>
+                        <button type="button" class="read-more" onclick="openServiceModal('security')"><span>Read More</span> <i class="fas fa-arrow-right"></i></button>
                     </div>
 
-                    <div class="service-box" data-service-card>
+                    <div class="service-box" data-service-card data-service-key="data">
                         <div class="service-head">
                             <div class="icon"><i class="fas fa-chart-line"></i></div>
                             <h3>Data Intelligence &amp; BI</h3>
                             <span class="mobile-toggle-btn" aria-hidden="true">+</span>
                         </div>
                         <p>Executive analytics dashboards, automated data-cleaning pipelines, and sub-second dataset profiling designed for clear financial and operational decisions.</p>
-                        <a href="#contact" class="read-more"><span>Read More</span> <i class="fas fa-arrow-right"></i></a>
+                        <button type="button" class="read-more" onclick="openServiceModal('data')"><span>Read More</span> <i class="fas fa-arrow-right"></i></button>
                     </div>
 
-                    <div class="service-box" data-service-card>
+                    <div class="service-box" data-service-card data-service-key="design">
                         <div class="service-head">
                             <div class="icon"><i class="fas fa-pen-ruler"></i></div>
                             <h3>Product Design (UI/UX)</h3>
                             <span class="mobile-toggle-btn" aria-hidden="true">+</span>
                         </div>
                         <p>User-centered product architecture and high-conversion design systems that simplify complex B2B workflows and elevate brand authority.</p>
-                        <a href="#contact" class="read-more"><span>Read More</span> <i class="fas fa-arrow-right"></i></a>
+                        <button type="button" class="read-more" onclick="openServiceModal('design')"><span>Read More</span> <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </div>
             </div>
@@ -736,8 +736,9 @@
                                 <h4>Archshield</h4>
                                 <p>AI &amp; Security · 65% Deploy Error Cut</p>
                                 <div class="portfolio-links">
-                                    <a href="/archshield-info" title="Case Study Details"><i class="fas fa-plus"></i></a>
-                                    <a href="/archshield" title="Launch Live App"><i class="fas fa-link"></i></a>
+                                    <a href="/archshield-info" title="Case Study Details" aria-label="Archshield Case Study"><i class="fas fa-file-lines"></i></a>
+                                    <a href="#live-demo" onclick="selectDemoFromCard('archshield'); return false;" title="Preview Below" aria-label="Preview Archshield Below"><i class="fas fa-eye"></i></a>
+                                    <a href="/archshield" title="Launch Live App" aria-label="Launch Archshield Live"><i class="fas fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -760,8 +761,9 @@
                                 <h4>BusinessAnalyticsPro</h4>
                                 <p>SaaS &amp; Data · Executive BI</p>
                                 <div class="portfolio-links">
-                                    <a href="/business-analytics-info" title="Case Study Details"><i class="fas fa-plus"></i></a>
-                                    <a href="/business" title="Launch Live App"><i class="fas fa-link"></i></a>
+                                    <a href="/business-analytics-info" title="Case Study Details" aria-label="BusinessAnalyticsPro Case Study"><i class="fas fa-file-lines"></i></a>
+                                    <a href="#live-demo" onclick="selectDemoFromCard('business'); return false;" title="Preview Below" aria-label="Preview BusinessAnalyticsPro Below"><i class="fas fa-eye"></i></a>
+                                    <a href="/business" title="Launch Live App" aria-label="Launch BusinessAnalyticsPro Live"><i class="fas fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -784,8 +786,9 @@
                                 <h4>Procurement AI</h4>
                                 <p>AI Automation · HITL Approvals</p>
                                 <div class="portfolio-links">
-                                    <a href="/procurement-info" title="Case Study Details"><i class="fas fa-plus"></i></a>
-                                    <a href="/procurement" title="Launch Live App"><i class="fas fa-link"></i></a>
+                                    <a href="/procurement-info" title="Case Study Details" aria-label="Procurement AI Case Study"><i class="fas fa-file-lines"></i></a>
+                                    <a href="#live-demo" onclick="selectDemoFromCard('procurement'); return false;" title="Preview Below" aria-label="Preview Procurement AI Below"><i class="fas fa-eye"></i></a>
+                                    <a href="/procurement" title="Launch Live App" aria-label="Launch Procurement AI Live"><i class="fas fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -808,8 +811,8 @@
                                 <h4>Indian National Olympiad</h4>
                                 <p>EdTech SaaS · High Concurrency</p>
                                 <div class="portfolio-links">
-                                    <a href="#live-demo" onclick="selectDemoFromCard('olympiad')" title="Preview Below"><i class="fas fa-plus"></i></a>
-                                    <a href="/olympiad" title="Launch Live App"><i class="fas fa-link"></i></a>
+                                    <a href="#live-demo" onclick="selectDemoFromCard('olympiad'); return false;" title="Preview Below" aria-label="Preview Olympiad Below"><i class="fas fa-eye"></i></a>
+                                    <a href="/olympiad" title="Launch Live App" aria-label="Launch Olympiad Live"><i class="fas fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -832,8 +835,8 @@
                                 <h4>CA Advisory Portal</h4>
                                 <p>Web Platform · Client Portal</p>
                                 <div class="portfolio-links">
-                                    <a href="#live-demo" onclick="selectDemoFromCard('ca-webcodex')" title="Preview Below"><i class="fas fa-plus"></i></a>
-                                    <a href="/demo-websites/ca-webcodex" target="_blank" rel="noopener noreferrer" title="Open Live Demo"><i class="fas fa-link"></i></a>
+                                    <a href="#live-demo" onclick="selectDemoFromCard('ca-webcodex'); return false;" title="Preview Below" aria-label="Preview CA Advisory Portal Below"><i class="fas fa-eye"></i></a>
+                                    <a href="/demo-websites/ca-webcodex" target="_blank" rel="noopener noreferrer" title="Open Live Demo" aria-label="Open CA Advisory Portal"><i class="fas fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -856,8 +859,8 @@
                                 <h4>GlobalTrade Logistics</h4>
                                 <p>Web Platform · International Trade</p>
                                 <div class="portfolio-links">
-                                    <a href="#live-demo" onclick="selectDemoFromCard('import-export')" title="Preview Below"><i class="fas fa-plus"></i></a>
-                                    <a href="/demo-websites/import-export" target="_blank" rel="noopener noreferrer" title="Open Live Demo"><i class="fas fa-link"></i></a>
+                                    <a href="#live-demo" onclick="selectDemoFromCard('import-export'); return false;" title="Preview Below" aria-label="Preview GlobalTrade Below"><i class="fas fa-eye"></i></a>
+                                    <a href="/demo-websites/import-export" target="_blank" rel="noopener noreferrer" title="Open Live Demo" aria-label="Open GlobalTrade"><i class="fas fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -1099,11 +1102,11 @@
                     <div class="footer-links">
                         <h4>Services</h4>
                         <ul>
-                            <li><i class="fas fa-chevron-right"></i> <a href="#services">Process Automation</a></li>
-                            <li><i class="fas fa-chevron-right"></i> <a href="#services">SaaS Development</a></li>
-                            <li><i class="fas fa-chevron-right"></i> <a href="#services">AI Integration</a></li>
-                            <li><i class="fas fa-chevron-right"></i> <a href="#services">Cloud &amp; IaC Security</a></li>
-                            <li><i class="fas fa-chevron-right"></i> <a href="#services">Data Intelligence</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services" onclick="openServiceModal('automation'); return false;">Process Automation</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services" onclick="openServiceModal('saas'); return false;">SaaS Development</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services" onclick="openServiceModal('ai'); return false;">AI Integration</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services" onclick="openServiceModal('security'); return false;">Cloud &amp; IaC Security</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services" onclick="openServiceModal('data'); return false;">Data Intelligence</a></li>
                         </ul>
                     </div>
 
@@ -1137,6 +1140,46 @@
             </div>
         </div>
     </footer>
+
+    <!-- ======= Service Details Modal ======= -->
+    <div id="serviceModal" class="service-modal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle" aria-hidden="true">
+        <div class="service-modal-backdrop" onclick="closeServiceModal()"></div>
+        <div class="service-modal-dialog">
+            <button type="button" class="service-modal-close" onclick="closeServiceModal()" aria-label="Close service details">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="service-modal-header">
+                <div class="service-modal-icon" id="serviceModalIcon"><i class="fas fa-network-wired"></i></div>
+                <div>
+                    <span class="service-modal-kicker" id="serviceModalKicker">Engineering Capability</span>
+                    <h3 id="serviceModalTitle">Service Title</h3>
+                </div>
+            </div>
+            <p class="service-modal-desc" id="serviceModalDesc"></p>
+            <div class="service-modal-meta">
+                <div class="modal-meta-box">
+                    <span>Typical Timeline</span>
+                    <strong id="serviceModalTimeline">2–4 Weeks</strong>
+                </div>
+                <div class="modal-meta-box">
+                    <span>Business Impact</span>
+                    <strong id="serviceModalImpact">Measurable ROI</strong>
+                </div>
+            </div>
+            <div class="service-modal-section">
+                <h4>Key Deliverables</h4>
+                <ul id="serviceModalDeliverables"></ul>
+            </div>
+            <div class="service-modal-section">
+                <h4>Core Technologies</h4>
+                <div class="service-modal-tags" id="serviceModalTags"></div>
+            </div>
+            <div class="service-modal-footer">
+                <button type="button" class="btn-submit" id="serviceModalCta">Start This Project <i class="fas fa-arrow-right"></i></button>
+                <button type="button" class="service-modal-secondary" onclick="closeServiceModal()">Close</button>
+            </div>
+        </div>
+    </div>
 
     <a href="#hero" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 

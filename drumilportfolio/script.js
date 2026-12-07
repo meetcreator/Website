@@ -1,12 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
     initHeroCanvas();
     initScrollHeaderAndNav();
+    initDropdownMenus();
     initMobileDrawerAndAccordions();
     initCounters();
     initFaqAccordion();
     initPortfolioFilters();
+    initPortfolioCards();
     initTestimonialsCarousel();
     initContactForm();
+    initServiceModal();
 });
 
 /* --- Hero Generative Canvas --- */
@@ -248,6 +251,188 @@ function switchDemo(btn, key) {
 function selectDemoFromCard(key) {
     const tabBtn = document.querySelector(`.portfolio-tabs .nav-link[data-demo="${key}"]`);
     if (tabBtn) switchDemo(tabBtn, key);
+    const liveDemo = document.getElementById('live-demo');
+    if (liveDemo) liveDemo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* --- Touch/Click Navbar Dropdown & Portfolio Card Accessibility --- */
+function initDropdownMenus() {
+    const dropdown = document.querySelector('.navbar .dropdown');
+    if (!dropdown) return;
+    const toggle = dropdown.querySelector('.dropdown-toggle-link');
+    if (toggle) {
+        toggle.addEventListener('click', e => {
+            if (window.matchMedia('(hover: none)').matches && !dropdown.classList.contains('dropdown-open')) {
+                e.preventDefault();
+                dropdown.classList.add('dropdown-open');
+            } else {
+                dropdown.classList.remove('dropdown-open');
+            }
+        });
+    }
+    document.addEventListener('click', e => {
+        if (!dropdown.contains(e.target)) dropdown.classList.remove('dropdown-open');
+    });
+}
+
+function initPortfolioCards() {
+    document.querySelectorAll('#portfolioGrid .portfolio-wrap').forEach(card => {
+        card.addEventListener('click', e => {
+            if (e.target.closest('a, button')) return;
+            const primaryLink = card.querySelector('.portfolio-links a');
+            if (primaryLink) primaryLink.click();
+        });
+    });
+}
+
+/* --- Service Detail Modal --- */
+const SERVICE_DETAILS = {
+    automation: {
+        kicker: 'Operational Leverage',
+        title: 'Process Automation',
+        icon: 'fas fa-network-wired',
+        scope: 'Process Automation',
+        timeline: '2–4 Weeks',
+        impact: '20+ hrs/wk Saved',
+        desc: 'We eliminate manual spreadsheet handoffs and disconnected SaaS silos by engineering fault-tolerant webhook pipelines, background workers, and bidirectional CRM/ERP synchronization.',
+        deliverables: [
+            'Diagnostic workflow audit & ROI bottleneck map',
+            'Fault-tolerant Python / FastAPI & Celery/Redis workers',
+            'Bidirectional CRM, ERP, & payment webhook pipelines',
+            'Automated alerting, retries & dead-letter telemetry'
+        ],
+        tags: ['Python', 'FastAPI', 'Redis', 'Celery', 'PostgreSQL', 'Webhooks']
+    },
+    saas: {
+        kicker: 'Full-Stack Engineering',
+        title: 'SaaS & Web Platforms',
+        icon: 'fas fa-layer-group',
+        scope: 'SaaS & Web Platform',
+        timeline: '4–8 Weeks (2-wk sprints)',
+        impact: '100% IP Ownership',
+        desc: 'End-to-end multi-tenant web applications engineered from zero. We combine responsive Next.js / React frontends with resilient Python or Node.js backends and clean database schemas.',
+        deliverables: [
+            'Production system blueprint & typed API contracts',
+            'Multi-tenant authentication, RBAC & Stripe/billing flows',
+            'Modular React / Next.js UI with sub-second page loads',
+            'CI/CD pipeline, staging environment & full repo handover'
+        ],
+        tags: ['Next.js 16', 'React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker']
+    },
+    ai: {
+        kicker: 'Autonomous AI Systems',
+        title: 'AI-Powered Software',
+        icon: 'fas fa-microchip',
+        scope: 'AI & LLM Integration',
+        timeline: '3–6 Weeks',
+        impact: '60% Cycle Reduction',
+        desc: 'Private LLM workflows, retrieval-augmented generation (RAG) search, contract risk scoring, and human-in-the-loop approval engines deployed securely inside your infrastructure.',
+        deliverables: [
+            'Private VPC / zero-retention LLM & vector search setup',
+            'Structured document extraction & risk scoring pipelines',
+            'Human-in-the-loop review inbox & audit logging',
+            'Guardrailed prompt evaluations & cost monitoring'
+        ],
+        tags: ['Python', 'LLM Engines', 'RAG', 'FastAPI', 'Vector DB', 'Guardrails']
+    },
+    security: {
+        kicker: 'Cloud & DevSecOps',
+        title: 'Cloud & IaC Security',
+        icon: 'fas fa-shield-alt',
+        scope: 'Cloud & Terraform Security',
+        timeline: '1–3 Weeks',
+        impact: '65% Fewer Deploy Errors',
+        desc: 'Zero-trust infrastructure design, static Terraform vulnerability scanning, automated compliance enforcement, and cloud FinOps cost-drift optimization across AWS, Azure, and GCP.',
+        deliverables: [
+            'Static Terraform & Kubernetes CIS/NIST vulnerability scan',
+            'Least-privilege IAM & encrypted network topology',
+            'Automated pre-merge CI/CD security & cost gates',
+            'Remediation playbook & cloud spend optimization'
+        ],
+        tags: ['Terraform', 'AWS', 'Docker', 'GitHub Actions', 'CIS / NIST', 'FinOps']
+    },
+    data: {
+        kicker: 'Executive Analytics',
+        title: 'Data Intelligence & BI',
+        icon: 'fas fa-chart-line',
+        scope: 'Data Intelligence & BI',
+        timeline: '2–5 Weeks',
+        impact: 'Sub-Second Profiling',
+        desc: 'Executive analytics platforms with automated CSV/Excel ingestion, statistical cleaning pipelines, outlier detection, and interactive drill-down dashboards built for decision makers.',
+        deliverables: [
+            'Automated ingestion & pandas data-cleaning pipelines',
+            'Sub-second dataset profiling & anomaly detection',
+            'Interactive executive KPI & financial dashboards',
+            'Scheduled report exports & role-scoped data access'
+        ],
+        tags: ['React', 'Tailwind CSS', 'Python', 'Pandas', 'FastAPI', 'PostgreSQL']
+    },
+    design: {
+        kicker: 'Product Experience',
+        title: 'Product Design (UI/UX)',
+        icon: 'fas fa-pen-ruler',
+        scope: 'SaaS & Web Platform',
+        timeline: '1–3 Weeks',
+        impact: 'Higher Conversion',
+        desc: 'User-centered interface architecture and reusable component systems engineered specifically for complex B2B SaaS products, executive dashboards, and high-converting web platforms.',
+        deliverables: [
+            'User journey mapping & low-friction workflow wireframes',
+            'Accessible component system & responsive breakpoints',
+            'Interactive high-fidelity browser prototypes',
+            'Production-ready HTML/CSS/React implementation specs'
+        ],
+        tags: ['Design Systems', 'Responsive UX', 'Prototyping', 'Accessibility', 'CSS3']
+    }
+};
+
+function openServiceModal(key) {
+    const data = SERVICE_DETAILS[key];
+    const modal = document.getElementById('serviceModal');
+    if (!data || !modal) return;
+
+    document.getElementById('serviceModalIcon').innerHTML = `<i class="${data.icon}"></i>`;
+    document.getElementById('serviceModalKicker').textContent = data.kicker;
+    document.getElementById('serviceModalTitle').textContent = data.title;
+    document.getElementById('serviceModalDesc').textContent = data.desc;
+    document.getElementById('serviceModalTimeline').textContent = data.timeline;
+    document.getElementById('serviceModalImpact').textContent = data.impact;
+    document.getElementById('serviceModalDeliverables').innerHTML = data.deliverables
+        .map(item => `<li><i class="fas fa-check-circle"></i><span>${item}</span></li>`)
+        .join('');
+    document.getElementById('serviceModalTags').innerHTML = data.tags
+        .map(tag => `<span>${tag}</span>`)
+        .join('');
+
+    const cta = document.getElementById('serviceModalCta');
+    cta.onclick = () => {
+        closeServiceModal();
+        const select = document.getElementById('contactSubject');
+        if (select) select.value = data.scope;
+        const contact = document.getElementById('contact');
+        if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const msg = document.getElementById('contactMessage');
+        if (msg && !msg.value.trim()) {
+            msg.placeholder = `Tell us about your ${data.title} goals, timeline, and current stack...`;
+        }
+    };
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeServiceModal() {
+    const modal = document.getElementById('serviceModal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+function initServiceModal() {
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeServiceModal();
+    });
 }
 
 /* --- Testimonials Carousel --- */
@@ -325,10 +510,29 @@ function initContactForm() {
         const scope = document.getElementById('contactSubject').value;
         const message = document.getElementById('contactMessage').value.trim();
 
-        const mailto = `mailto:hello@aethelhq.com?subject=${encodeURIComponent(`[SWAAC Group] ${scope} - ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\nScope: ${scope}\n\n${message}`)}`;
+        const subjectText = `[SWAAC Group] ${scope} - ${name}`;
+        const bodyText = `From: ${name} (${email})\nScope: ${scope}\n\n${message}`;
+        const mailto = `mailto:hello@aethelhq.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('hello@aethelhq.com')}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+
         window.location.href = mailto;
         if (status) {
-            status.textContent = 'Opening your email client — or write directly to hello@aethelhq.com';
+            status.innerHTML = `
+                <div>Inquiry prepared for <strong>hello@aethelhq.com</strong>. If your mail app didn't open:</div>
+                <div class="form-status-actions">
+                    <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="form-status-btn"><i class="fab fa-google"></i> Open in Gmail</a>
+                    <a href="${mailto}" class="form-status-btn"><i class="far fa-envelope"></i> Open Mail App</a>
+                    <button type="button" class="form-status-btn" id="copyInquiryBtn"><i class="far fa-copy"></i> Copy Message</button>
+                </div>
+            `;
+            const copyBtn = document.getElementById('copyInquiryBtn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(`To: hello@aethelhq.com\nSubject: ${subjectText}\n\n${bodyText}`).then(() => {
+                        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    });
+                });
+            }
         }
     });
 }

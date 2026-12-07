@@ -4,6 +4,7 @@
     "redirects": [
         { "source": "/portfolio",              "destination": "/",                             "statusCode": 301 },
         { "source": "/portfolio.html",         "destination": "/",                             "statusCode": 301 },
+        { "source": "/register",               "destination": "/olympiad/register",            "statusCode": 301 },
         { "source": "/Business/:path*",       "destination": "/business/:path*",              "statusCode": 301 },
         { "source": "/Archshield/:path*",      "destination": "/archshield/:path*",            "statusCode": 301 },
         { "source": "/procurement_ai/:path*",  "destination": "/procurement/:path*",           "statusCode": 301 },

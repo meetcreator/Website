@@ -101,6 +101,11 @@ const server = http.createServer((req, res) => {
         res.end();
         return;
     }
+    if (lowerUrl === '/register' || lowerUrl === '/register/') {
+        res.writeHead(301, { 'Location': '/olympiad/register' });
+        res.end();
+        return;
+    }
     if (lowerUrl === '/operations' || lowerUrl.startsWith('/operations/')) {
         const subPath = lowerUrl === '/operations' ? '' : req.url.substring(11);
         res.writeHead(301, { 'Location': '/procurement/operations' + subPath });
