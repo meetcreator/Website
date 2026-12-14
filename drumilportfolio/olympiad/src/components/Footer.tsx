@@ -110,7 +110,7 @@ export default function Footer() {
           </div>
 
           <Link
-            href="https://wa.me/919909045665?text=Hi%20Drumil!%20I%20loved%20the%20Olympiad%20website%20and%20want%20to%20discuss%20getting%20one%20made%20for%20me."
+            href="https://wa.me/919909045665?text=Hi%20SWAAC%20Group!%20I%20loved%20the%20Olympiad%20website%20and%20want%20to%20discuss%20getting%20one%20made%20for%20me."
             target="_blank"
             className="group relative flex flex-col items-center gap-3 hover:scale-105 transition-all duration-500"
           >
@@ -119,7 +119,7 @@ export default function Footer() {
             </span>
             <div className="flex items-center gap-4 px-6 py-2 rounded-full border border-white/0 group-hover:border-white/5 group-hover:bg-white/[0.02] transition-all duration-500">
               <span className="text-[11px] font-black uppercase tracking-[0.2em] text-white/20 group-hover:text-white transition-colors duration-500 flex items-center gap-2">
-                <span className="opacity-50 hidden sm:inline">Handcrafted By</span> Drumil Patel
+                <span className="opacity-50 hidden sm:inline">Handcrafted By</span> SWAAC Group
               </span>
               <div className="w-px h-3 bg-white/10 group-hover:bg-[#ff9c00]/30 transition-colors"></div>
               <div className="flex items-center gap-2">

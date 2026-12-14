@@ -11,8 +11,7 @@
         identity: {
             name: "SWAAC Group Copilot",
             agency: "SWAAC Group",
-            founder: "Drumil Patel",
-            role: "Systems Architect & Full-Stack Engineer",
+            role: "Technology & Systems Engineering Firm",
             email: "hello@aethelhq.com",
             github: "https://github.com/meetcreator",
             sprintCycle: "Two-week agile sprints with working staging builds every 14 days",
@@ -139,7 +138,7 @@
                     <button class="quick-prompt-pill" data-prompt="What is your tech stack and delivery sprint process?">
                         <i class="fas fa-layer-group"></i> Tech Stack &amp; Process
                     </button>
-                    <button class="quick-prompt-pill" data-prompt="How do I book a consultation with Drumil?">
+                    <button class="quick-prompt-pill" data-prompt="How do I book a consultation?">
                         <i class="fas fa-calendar-check"></i> Book Consultation
                     </button>
                 </div>
@@ -158,7 +157,7 @@
                         </button>
                     </form>
                     <div class="chat-privacy-hint">
-                        Direct connection to <a href="mailto:hello@aethelhq.com">Drumil Patel</a> · SWAAC Group Systems
+                        Direct connection to <a href="mailto:hello@aethelhq.com">SWAAC Group</a> · Systems Engineering
                     </div>
                 </div>
             </div>
@@ -340,17 +339,17 @@
             return;
         }
 
-        // 7. Founder & Drumil Patel
-        if (q.includes('drumil') || q.includes('patel') || q.includes('founder') || q.includes('team') || q.includes('who are you') || q.includes('who is')) {
+        // 7. Team & About SWAAC Group
+        if (q.includes('founder') || q.includes('team') || q.includes('who are you') || q.includes('who is')) {
             addBotResponse(`
-                <p>SWAAC Group is spearheaded by <strong>Drumil Patel</strong>, a systems architect and full-stack engineer.</p>
-                <p>He specializes in designing and building end-to-end software where engineering decisions directly produce measurable revenue outcomes (ROI).</p>
+                <p><strong>SWAAC Group</strong> is a technology and software engineering firm in Vadodara, Gujarat.</p>
+                <p>Our engineering team designs and builds end-to-end systems where technical execution directly drives measurable revenue outcomes (ROI).</p>
                 <div class="chat-card-actions">
                     <a href="https://github.com/meetcreator" target="_blank" rel="noopener noreferrer" class="chat-action-btn secondary">
                         <i class="fab fa-github"></i> GitHub: @meetcreator
                     </a>
                     <a href="mailto:hello@aethelhq.com" class="chat-action-btn primary">
-                        <i class="far fa-envelope"></i> Email Drumil
+                        <i class="far fa-envelope"></i> Email Our Team
                     </a>
                 </div>
             `);
@@ -380,7 +379,7 @@
                     </div>
                     <div class="chat-card-actions">
                         <a href="mailto:hello@aethelhq.com?subject=Technical%20Architecture%20Inquiry%20-%20SWAAC%20Group" class="chat-action-btn primary">
-                            Send Email to Drumil ➔
+                            Send Email to SWAAC Group ➔
                         </a>
                     </div>
                 </div>
@@ -508,7 +507,7 @@
 
         const mailtoSubject = encodeURIComponent(`Architecture Scope Request: ${type}`);
         const mailtoBody = encodeURIComponent(
-            `Hi Drumil,\n\nI generated an architectural scope using SWAAC Group Copilot:\n\n` +
+            `Hi SWAAC Group Team,\n\nI generated an architectural scope using SWAAC Group Copilot:\n\n` +
             `- Project Type: ${type}\n` +
             `- Target Timeline: ${cadence}\n` +
             `- Infrastructure Context: ${infra}\n` +
@@ -540,13 +539,13 @@
                 </div>
                 <div class="chat-card-actions">
                     <a href="mailto:hello@aethelhq.com?subject=${mailtoSubject}&body=${mailtoBody}" class="chat-action-btn primary">
-                        <i class="far fa-paper-plane"></i> Send Brief to Drumil for Quote ➔
+                        <i class="far fa-paper-plane"></i> Send Brief for Quote ➔
                     </a>
                     <button class="chat-action-btn secondary" onclick="window.SwaacChat.scopeProject()">Restart Scope</button>
                 </div>
             </div>
             <p style="margin-top: 10px; font-size: 0.78rem; color: rgba(255,255,255,0.6);">
-                Clicking the button above will prepare a pre-filled diagnostic email directly to Drumil Patel.
+                Clicking the button above will prepare a pre-filled diagnostic email directly to SWAAC Group.
             </p>
         `);
     }
